@@ -290,7 +290,7 @@ test.describe('Projects Filtering & Show More', () => {
 
   test.describe('Project Cards Content', () => {
     test('should display project card with all elements', async ({ page }) => {
-      const firstCard = page.locator('.project-card').first();
+      const firstCard = page.locator('.project-card:not(.diskie)').first();
 
       // Check image
       const image = firstCard.locator('.project-image img');

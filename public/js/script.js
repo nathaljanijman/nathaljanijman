@@ -198,11 +198,9 @@ function initProjectFiltering() {
                     card.classList.remove('revealed', CONFIG.CSS_CLASSES.CARD_VISIBLE);
                 }
             } else {
-                card.classList.add(CONFIG.CSS_CLASSES.FADE_OUT);
-                setTimeout(() => {
-                    card.classList.remove(CONFIG.CSS_CLASSES.FADE_OUT, CONFIG.CSS_CLASSES.CARD_VISIBLE, 'revealed');
-                    card.classList.add(CONFIG.CSS_CLASSES.HIDDEN);
-                }, CONFIG.TIMING.FADE_OUT);
+                // Direct verbergen: motion.js laat de overige kaarten doorschuiven
+                card.classList.remove(CONFIG.CSS_CLASSES.CARD_VISIBLE, 'revealed');
+                card.classList.add(CONFIG.CSS_CLASSES.HIDDEN);
             }
         });
 

@@ -1,0 +1,86 @@
+/* Extra animaties. De rusttoestand is altijd het gewone ontwerp; alles start
+   alleen als JavaScript draait en "Verminder beweging" uit staat. */
+
+/* Sticker bij de filters: stijl stond in service-selector.css, dat niet geladen werd */
+.filter-sticker{background:linear-gradient(135deg,#0047AB,#1E5FBF);color:#fff;padding:10px 20px;min-height:44px;border:0;border-radius:12px;margin-left:12px;font:600 .95rem var(--font-family-primary);cursor:pointer;transform:rotate(-2deg);box-shadow:0 4px 12px rgba(0,71,171,.3);transition:transform .4s cubic-bezier(.34,1.56,.64,1)}
+.filter-sticker:hover{transform:rotate(0) translateY(-3px) scale(1.05)}
+
+/* Diskie: brede kaart */
+.diskie{grid-column:1/-1}
+.diskie:focus-within{outline:0}
+.diskie>div:first-child{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}
+.diskie .project-info{padding:var(--spacing-xl);justify-content:center}
+.dk-toneel{position:relative;background:#3B1F6E;min-height:380px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;gap:20px;padding:32px 28px;overflow:hidden}
+.dk-robot{display:block;width:100%;max-width:210px;justify-self:center;overflow:visible}
+.dk-arm{transform-box:view-box;transform-origin:138px 172px}
+.dk-cd{transform-box:view-box;transform-origin:100px 180px}
+.dk-bel{position:absolute;left:28px;top:22px;margin:0;background:#fff;color:#1A1440!important;border-radius:16px 16px 16px 4px;padding:8px 14px;font-size:.95rem!important;font-weight:700!important;line-height:1.3!important;z-index:2}
+.dk-tegels{display:grid;gap:14px}
+.dk-tegel{border:0;border-radius:26px;aspect-ratio:1.5;display:grid;place-items:center;cursor:pointer;color:#FFF8EE;position:relative;transition:transform .2s cubic-bezier(.34,1.56,.64,1)}
+.dk-tegel:active{transform:scale(.95)}
+.dk-tegel:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.dk-tegel svg{width:38%;fill:currentColor}
+.dk-v{background:linear-gradient(135deg,#2A1E8C,#9B2FB5)}
+.dk-l{background:linear-gradient(135deg,#EE4B4B,#E8702A)}
+.dk-tegel[aria-pressed=true]{box-shadow:0 0 0 4px #3B1F6E,0 0 0 7px #FFF8EE}
+
+/* De ontwikkeling: een lijn die meeloopt met het scrollen, met de cd als kop */
+.dk-weg{grid-column:1/-1;position:relative;border-top:1px solid rgba(255,255,255,.08);padding:var(--spacing-xl)}
+.dk-weg h4{margin:0 0 28px;color:#fff;font:700 1.05rem/1.3 var(--font-family-primary)}
+.dk-baan{--p:1;position:relative;list-style:none;margin:0;padding:38px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+.dk-baan::before,.dk-baan::after{content:"";position:absolute;left:0;top:13px;height:2px;width:100%;background:rgba(255,255,255,.12)}
+.dk-baan::after{background:#3B7BE0;transform-origin:0 0;transform:scaleX(var(--p))}
+.dk-schijf{position:absolute;z-index:1;top:0;left:calc((100% - 28px)*var(--p));width:28px;height:28px;transform:rotate(calc(var(--p)*1080deg))}
+.dk-baan li:not(.dk-schijf){font:400 .92rem/1.5 var(--font-family-primary);color:rgba(255,255,255,.65);transition:opacity .4s,transform .4s cubic-bezier(.16,1,.3,1)}
+.dk-baan b{display:block;color:#fff;font-weight:700}
+.dk-baan time{display:block;color:rgba(255,255,255,.6);font-size:.85rem;font-variant-numeric:lining-nums}
+.dk-baan .straks{opacity:.3;transform:translateY(8px)}
+
+/* Kobaltblauw licht dat de muis volgt langs de rand van een kaart */
+.project-card::after,.contact-option-card::after{content:"";position:absolute;inset:0;padding:1.5px;border-radius:inherit;pointer-events:none;z-index:3;opacity:0;transition:opacity .35s;background:radial-gradient(260px circle at var(--x,50%) var(--y,50%),#4C8DFF,rgba(0,71,171,.5) 45%,transparent 75%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+@media(hover:hover){.project-card:hover::after,.contact-option-card:hover::after{opacity:1}}
+
+@media(max-width:968px){
+ .diskie>div:first-child{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:768px){
+ .dk-toneel{min-height:300px;padding:64px 18px 24px}
+ .dk-bel{left:18px;top:16px}
+ .diskie .project-info,.dk-weg{padding:var(--spacing-base)}
+ .dk-weg{padding-block:24px}
+ .dk-baan{grid-template-columns:minmax(0,1fr);gap:22px;padding:0 0 0 44px}
+ .dk-baan::before,.dk-baan::after{left:13px;top:0;width:2px;height:100%}
+ .dk-baan::after{transform:scaleY(var(--p))}
+ .dk-schijf{left:0;top:calc((100% - 28px)*var(--p))}
+}
+
+@media(prefers-reduced-motion:no-preference){
+ /* Naam: elke letter groeit van dun naar zwaar */
+ .hero-name{animation-delay:1s} /* vangnet: gewone fade als de JavaScript laat is */
+ .hero-name.letters{opacity:1;transform:none;animation:none}
+ .hero-name.letters .lt{animation:zwaarder 1.1s cubic-bezier(.2,.8,.2,1) backwards;animation-delay:calc(150ms + var(--i)*45ms)}
+ @keyframes zwaarder{from{font-weight:100;opacity:0}40%{opacity:1}}
+ /* Foto: rustig uitzoomen, en trager meescrollen dan de tekst */
+ .hero-bg-image{animation:uitzoomen 2.4s cubic-bezier(.16,1,.3,1) backwards}
+ @keyframes uitzoomen{from{transform:scale(1.12)}}
+ .beweegt .hero-background{translate:0 calc(var(--sy,0)*.3px)}
+ /* Streep onder een sectietitel tekent zichzelf */
+ .beweegt .section-title::after{transform-origin:0 0;transition:transform .9s cubic-bezier(.16,1,.3,1) .1s}
+ .beweegt .section-title.wacht::after{transform:scaleX(0)}
+ /* Bio licht op in leestempo */
+ .beweegt .about-text .wd{transition:opacity .35s}
+ .beweegt .about-text .wd.uit{opacity:.28}
+ /* Contacticonen worden getekend */
+ .beweegt .contact-option-card .option-icon svg>*{stroke-dasharray:1;transition:stroke-dashoffset 1.1s cubic-bezier(.5,0,.2,1),stroke .4s}
+ .beweegt .contact-option-card.wacht .option-icon svg>*{stroke-dashoffset:1}
+ .beweegt .contact-option-card:nth-child(2) svg>*{transition-delay:.15s,0s}
+ .beweegt .contact-option-card:nth-child(3) svg>*{transition-delay:.3s,0s}
+ /* Diskie */
+ .dk-toneel.speelt .dk-cd{animation:dk-draai 3s linear infinite}
+ @keyframes dk-draai{to{transform:rotate(360deg)}}
+ .dk-toneel.zwaait .dk-arm{animation:dk-zwaai .4s ease-in-out 6 alternate}
+ @keyframes dk-zwaai{from{transform:rotate(-112deg)}to{transform:rotate(-142deg)}}
+ .dk-toneel.speelt .dk-robot{animation:dk-wieg 1s ease-in-out infinite alternate;transform-origin:50% 100%}
+ @keyframes dk-wieg{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
+}
+@media(prefers-reduced-motion:reduce){.dk-baan li{transition:none}}
