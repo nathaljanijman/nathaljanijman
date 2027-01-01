@@ -109,18 +109,11 @@ Een moderne, minimalistisch portfolio website gebouwd met vanilla JavaScript, HT
   - Pre-filled messages
   - Character counter
 
-#### 3. **Impact Stats Ticker**
-- **Type**: Infinite scroll marquee
-- **Stats**:
-  - 7+ jaar ervaring als product owner
-  - 5+ jaar bij corporate organisatie
-  - 8+ corporate internationale websites eigenaarschap
-  - Internationale samenwerking
-  - 25+ team members
-  - 150+ stakeholders
-  - 10+ jaar topsport ervaring
-- **Animatie**: 60s loop (45s mobile), pause on hover
-- **Styling**: Subtiel blauw gradient achtergrond
+#### 3. **Loopbaan in de tijd**
+- **Type**: Tijdlijn die zich tekent tijdens het scrollen (`js/loopbaan.js`, stijl in `css/motion.css`)
+- **Kleur**: grijs is topsport, blauw is werk, wit is eigen merken, advies en apps
+- **Inhoud**: de `li`'s in `index.html`, met `data-jaar` voor de plek op de lijn
+- **Witruimte**: kantlijn en afstanden van de hele homepage staan in `css/ritme.css`
 
 #### 4. **Selected Work** (`#projects`)
 - **Type**: 2-column grid (1-column mobile)
@@ -280,7 +273,6 @@ nathaljanijman-portfolio/
 │
 ├── components/
 │   ├── featured-work.css      # Project grid & cards
-│   ├── ticker.css             # Impact stats marquee
 │   ├── about.css              # About sectie
 │   └── contact.css            # Contact sectie
 │
@@ -463,12 +455,6 @@ Voeg toe in HTML:
 - **Hover**: Blue border accent, scale image 1.05
 - **Layout**: Vertical (image top, content below)
 
-### Ticker Stats
-- **Speed**: 60s loop (desktop), 45s (mobile)
-- **Gap**: clamp(60px, 8vw, 100px)
-- **Font Weight**: 600
-- **Color**: `rgba(255, 255, 255, 0.8)`
-
 ### Contact Cards
 - **Size**: Equal height grid cells
 - **Icon Circle**: 80px diameter, 2px border
@@ -593,7 +579,7 @@ Uitgebreide screenshot-based testing voor visuele consistentie:
 - Language switcher component
 
 **Interactive Elements** (7 tests):
-- Ticker animation section
+- Loopbaan in de tijd
 - Portfolio sticker (desktop/mobile)
 - Filter button active state
 - Show more expanded button
@@ -735,7 +721,6 @@ Mobile-first design validatie:
 - No hover dependencies
 
 **Mobile Performance**:
-- Ticker speed adjusted (45s vs 60s desktop)
 - Image sizes optimized
 - Font sizes readable (≥ 16px body)
 

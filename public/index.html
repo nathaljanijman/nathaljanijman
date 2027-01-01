@@ -58,7 +58,6 @@
 
     <!-- Non-critical CSS - Async loading for below-the-fold content -->
     <link rel="preload" href="components/featured-work.css" as="style" data-async-css>
-    <link rel="preload" href="components/ticker.css" as="style" data-async-css>
     <link rel="preload" href="components/about.css" as="style" data-async-css>
     <link rel="preload" href="components/contact.css" as="style" data-async-css>
     <link rel="preload" href="css/contact-choice-modal.css" as="style" data-async-css>
@@ -67,7 +66,6 @@
 
     <noscript>
         <link rel="stylesheet" href="components/featured-work.css">
-        <link rel="stylesheet" href="components/ticker.css">
         <link rel="stylesheet" href="components/about.css">
         <link rel="stylesheet" href="components/contact.css">
         <link rel="stylesheet" href="css/contact-choice-modal.css">
@@ -79,6 +77,9 @@
     <link rel="preload" href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" as="style" data-async-css>
     <noscript><link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"></noscript>
     <script src="js/async-css.js"></script>
+    <!-- Na de andere CSS, zodat deze regels winnen -->
+    <link rel="stylesheet" href="css/motion.css?v=20270102">
+    <link rel="stylesheet" href="css/ritme.css?v=20270102">
 </head>
 <body>
     <!-- Skip Navigation for Accessibility -->
@@ -194,42 +195,22 @@
         </div>
     </section>
 
-    <!-- Impact Stats Ticker -->
-    <div class="ticker-section stats" aria-hidden="true">
-        <div class="ticker-wrapper">
-            <div class="ticker-content">
-                <span class="ticker-stat" data-translate="tickerStat1">7+ jaar ervaring als product owner</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat2">5+ jaar bij corporate organisatie</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat3">8+ corporate internationale websites eigenaarschap</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat4">Internationale samenwerking</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat5">25+ team members</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat6">150+ stakeholders</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat7">10+ jaar topsport ervaring</span>
-            </div>
-            <!-- Duplicate for seamless loop -->
-            <div class="ticker-content">
-                <span class="ticker-stat" data-translate="tickerStat1">7+ jaar ervaring als product owner</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat2">5+ jaar bij corporate organisatie</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat3">8+ corporate internationale websites eigenaarschap</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat4">Internationale samenwerking</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat5">25+ team members</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat6">150+ stakeholders</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat7">10+ jaar topsport ervaring</span>
-            </div>
+    <!-- Loopbaan: het spoor wordt getekend door js/loopbaan.js -->
+    <section class="loopbaan" aria-labelledby="loopbaanTitel">
+        <h2 id="loopbaanTitel" data-translate="loopbaanTitel">Naast mijn werk bouw ik eigen merken en apps.</h2>
+        <div class="lb-baan">
+            <svg aria-hidden="true"></svg>
+            <ol>
+                <li class="sport" data-jaar="2007"><strong data-translate="loopbaanSport">Topsport</strong><span data-translate="loopbaanSport3">10 jaar voetbal</span><span data-translate="loopbaanSport1">FC Twente, 2007 tot 2011</span><span data-translate="loopbaanSport2">PEC Zwolle, 2011 tot 2014</span></li>
+                <li class="werk" data-jaar="2017"><strong>BALR.</strong><span data-translate="loopbaanBalr">Product owner, 2017 tot 2020</span></li>
+                <li class="eigen" data-jaar="2019"><strong>SLOPEZ</strong><span data-translate="loopbaanSlopez">Skibrillen, 2019 tot 2022</span></li>
+                <li class="werk zakelijk" data-jaar="2020.5"><strong data-translate="loopbaanZakelijk">ABN AMRO zakelijk</strong><span data-translate="loopbaanZakelijk1">Product owner, 2020 tot 2022</span></li>
+                <li class="werk web" data-jaar="2021.4"><strong data-translate="loopbaanWeb">ABN AMRO web en content</strong><span data-translate="loopbaanWeb1">Senior product owner, sinds 2021</span><span data-translate="loopbaanWeb2">Website in 8 markten</span><span data-translate="loopbaanWeb3">AI in contentcreatie</span></li>
+                <li class="eigen advies" data-jaar="2024"><strong data-translate="loopbaanAdvies">Advies</strong><span data-translate="loopbaanAdvies1">Sinds 2024</span></li>
+                <li class="eigen apps" data-jaar="2025"><strong data-translate="loopbaanApps">Eigen apps</strong><span>Sprint Planner, 2025</span><span>DHGate Monitor, 2025</span><span>Diskie, 2026</span></li>
+            </ol>
         </div>
-    </div>
+    </section>
 
     <!-- Contact Choice Modal -->
     <div class="contact-choice-modal" id="contactChoiceModal">
@@ -531,6 +512,55 @@
             <div id="filterAnnouncement" class="sr-only" aria-live="polite" aria-atomic="true"></div>
 
             <div class="projects-grid">
+                <!-- Diskie - eigen app -->
+                <div class="project-card diskie" data-category="entrepreneurship">
+                    <div>
+                        <div class="dk-toneel">
+                            <p class="dk-bel" aria-live="polite" lang="nl">Hoi! Ik ben Diskie.</p>
+                            <svg class="dk-robot" viewBox="0 0 200 240" role="img" aria-label="Robotje Diskie met een cd in zijn buik"><defs><radialGradient id="bsh" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".55" stop-color="#F3F0F8"/><stop offset="1" stop-color="#CFC7E2"/></radialGradient><radialGradient id="bor" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFB37A"/><stop offset=".6" stop-color="#E8702A"/><stop offset="1" stop-color="#B9481A"/></radialGradient><radialGradient id="bsc" cx=".4" cy=".3" r=".9"><stop offset="0" stop-color="#3A2C9E"/><stop offset="1" stop-color="#140F3A"/></radialGradient><linearGradient id="bvi" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E6FD6"/><stop offset="1" stop-color="#6645B4"/></linearGradient><linearGradient id="bv" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2A1E8C"/><stop offset="1" stop-color="#9B2FB5"/></linearGradient><linearGradient id="bl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#EE4B4B"/><stop offset="1" stop-color="#E8702A"/></linearGradient></defs><ellipse cx="100" cy="234" rx="44" ry="5" fill="#141414" opacity=".25"/><ellipse cx="82" cy="225" rx="14" ry="8" fill="url(#bvi)"/><ellipse cx="118" cy="225" rx="14" ry="8" fill="url(#bvi)"/><rect x="88" y="136" width="24" height="14" rx="6" fill="#BDB4D4"/><path d="M62 172 Q44 182 42 200" fill="none" stroke="url(#bvi)" stroke-width="12" stroke-linecap="round"/><circle cx="42" cy="202" r="9" fill="url(#bsh)"/><g class="dk-arm"><path d="M138 172 Q156 182 158 200" fill="none" stroke="url(#bvi)" stroke-width="12" stroke-linecap="round"/><circle cx="158" cy="202" r="9" fill="url(#bsh)"/></g><circle cx="100" cy="184" r="42" fill="url(#bsh)"/><circle cx="100" cy="180" r="30" fill="#1A1440"/><g class="dk-cd"><path d="M100 153 A27 27 0 0 0 100 207 Z" fill="url(#bv)"/><path d="M100 153 A27 27 0 0 1 100 207 Z" fill="url(#bl)"/><circle cx="100" cy="180" r="19.4" fill="none" stroke="#fff" stroke-opacity=".18" stroke-width="1.2"/></g><path d="M81.1 173.2 A20 20 0 0 1 93.2 161.1" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.6" stroke-linecap="round"/><circle cx="100" cy="180" r="6.5" fill="url(#bsh)"/><circle cx="100" cy="180" r="31" fill="#fff" fill-opacity=".08" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><circle cx="88" cy="216" r="3" fill="#9B2FB5"/><path d="M97 212 L105 216 L97 220 Z" fill="#E8702A" stroke="#E8702A" stroke-width="1.5" stroke-linejoin="round"/><circle cx="112" cy="216" r="3" fill="#9B2FB5"/><circle cx="100" cy="88" r="56" fill="url(#bsh)"/><ellipse cx="80" cy="56" rx="18" ry="9" fill="#fff" opacity=".8" transform="rotate(-25 80 56)"/><rect x="58" y="64" width="84" height="56" rx="28" fill="url(#bsc)"/><path d="M74 90 Q82 79 90 90 M110 90 Q118 79 126 90" fill="none" stroke="#FFF8EE" stroke-width="4.5" stroke-linecap="round"/><path d="M87 102 Q100 114 113 102" fill="none" stroke="#FFF8EE" stroke-width="4" stroke-linecap="round"/><ellipse cx="70" cy="104" rx="5" ry="3" fill="#EE4B4B" opacity=".6"/><ellipse cx="130" cy="104" rx="5" ry="3" fill="#EE4B4B" opacity=".6"/><path d="M42 86 A58 58 0 0 1 158 86" fill="none" stroke="url(#bvi)" stroke-width="6" stroke-linecap="round"/><path d="M78 34 A58 58 0 0 1 122 34" fill="none" stroke="url(#bor)" stroke-width="11" stroke-linecap="round"/><ellipse cx="39" cy="94" rx="11" ry="16" fill="url(#bvi)"/><ellipse cx="161" cy="94" rx="11" ry="16" fill="url(#bvi)"/><ellipse cx="45" cy="94" rx="4.5" ry="13" fill="url(#bor)"/><ellipse cx="154.9" cy="94" rx="4.5" ry="13" fill="url(#bor)"/></svg>
+                            <div class="dk-tegels">
+                                <button type="button" class="dk-tegel dk-v" aria-pressed="false" aria-label="Verhaaltjes" data-zegt="Hier zijn verhaaltjes."><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M232 48h-64a32 32 0 0 0-32 32v136a8 8 0 0 1-16 0V80a32 32 0 0 0-32-32H24a8 8 0 0 0-8 8v136a8 8 0 0 0 8 8h64a16 16 0 0 1 16 16 24 24 0 0 0 48 0 16 16 0 0 1 16-16h64a8 8 0 0 0 8-8V56a8 8 0 0 0-8-8Z"/></svg></button>
+                                <button type="button" class="dk-tegel dk-l" aria-pressed="false" aria-label="Liedjes" data-zegt="Hier zijn liedjes."><svg viewBox="0 0 256 256" aria-hidden="true"><path d="M212.92 17.71a7.89 7.89 0 0 0-6.86-1.46l-128 32A8 8 0 0 0 72 56v110.1A36 36 0 1 0 88 196V102.25l112-28v59.85A36 36 0 1 0 216 164V24a8 8 0 0 0-3.08-6.29Z"/></svg></button>
+                            </div>
+                        </div>
+                        <div class="project-info">
+                            <div class="project-meta">
+                                <span class="project-year" data-translate="diskieYear">2026 - Heden</span>
+                                <span class="project-type" data-translate="diskieType">Eigen app</span>
+                            </div>
+                            <h3 data-translate="diskieTitle">Diskie - Luisterapp voor kinderen</h3>
+                            <p data-translate="diskieDescription">Een app voor iPhone en iPad waarmee kinderen die nog niet kunnen lezen zelf een verhaaltje of liedje kiezen. Ze tikken op een plaatje en robotje Diskie zegt hardop wat er te kiezen is. Ouders zetten alles klaar in een eigen ouderstand.</p>
+                            <div class="project-impact">
+                                <div class="impact-item"><span class="impact-number">19</span><span class="impact-text" data-translate="diskieImpact1">Dagen van plan tot TestFlight</span></div>
+                                <div class="impact-item"><span class="impact-number">2</span><span class="impact-text" data-translate="diskieImpact2">Standen, voor kind en ouder</span></div>
+                            </div>
+                            <div class="project-tags">
+                                <span class="tag">SwiftUI</span><span class="tag">iPhone &amp; iPad</span><span class="tag" data-translate="diskieTag1">Productontwerp</span><span class="tag">Prototyping</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://diskie.app" target="_blank" rel="noopener noreferrer" class="project-link">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                    <span data-translate="project1LinkSite">Website</span>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="dk-weg">
+                            <h4 data-translate="diskieRoad">Van plan naar testversie, december 2026</h4>
+                            <ol class="dk-baan">
+                                <li class="dk-schijf" aria-hidden="true"><svg viewBox="68 148 64 64"><circle cx="100" cy="180" r="31" fill="#1A1440"/><path d="M100 153A27 27 0 0 0 100 207Z" fill="#7A2BB0"/><path d="M100 153A27 27 0 0 1 100 207Z" fill="#EB5A40"/><circle cx="100" cy="180" r="8" fill="#fff"/></svg></li>
+                                <li><time datetime="2026-12-11" data-translate="diskieDate1">11 december</time><b data-translate="diskieStep1">Eerst het plan</b><span data-translate="diskieStep1Text">Wat de app doet, voor wie, en wat er bewust niet in zit.</span></li>
+                                <li><time datetime="2026-12-18" data-translate="diskieDate2">18 december</time><b data-translate="diskieStep2">Klikbaar prototype</b><span data-translate="diskieStep2Text">Alle schermen om uit te proberen, met het robotje als gids.</span></li>
+                                <li><time datetime="2026-12-28" data-translate="diskieDate3">28 december</time><b data-translate="diskieStep3">Op de iPad</b><span data-translate="diskieStep3Text">De eerste gebouwde versies in SwiftUI.</span></li>
+                                <li><time datetime="2026-12-30" data-translate="diskieDate4">30 december</time><b data-translate="diskieStep4">In TestFlight</b><span data-translate="diskieStep4Text">De eerste testversie. Nog niet te downloaden in de App Store.</span></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
                 <!-- ABN AMRO - Product Owner -->
                 <div class="project-card" data-category="product-owner">
                     <div>
@@ -1035,9 +1065,11 @@
 
 
     <script src="js/error-handler.js"></script>
-    <script src="js/translations.js?v=20251030v4"></script>
-    <script src="js/script.js?v=20251030"></script>
+    <script src="js/translations.js?v=20270102"></script>
+    <script src="js/script.js?v=20270101"></script>
     <script src="js/hero-whatsapp.js"></script>
+    <script src="js/motion.js?v=20270102"></script>
+    <script src="js/loopbaan.js?v=20270102"></script>
     <script src="js/analytics.js"></script>
 </body>
 </html><!-- Deployment test Thu Oct 23 11:27:09 CEST 2025 -->

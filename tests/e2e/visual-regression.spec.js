@@ -302,14 +302,16 @@ test.describe('Visual Regression Tests', () => {
     });
   });
 
-  test.describe('Ticker Animation Screenshots', () => {
-    test('should match ticker section', async ({ page }) => {
+  test.describe('Loopbaan Screenshots', () => {
+    test('should match career timeline', async ({ page }) => {
       await page.goto('/');
       await page.waitForLoadState('networkidle');
       await page.waitForTimeout(1000);
 
-      const ticker = page.locator('.ticker-section');
-      await expect(ticker).toHaveScreenshot('ticker-section.png', {
+      const loopbaan = page.locator('.loopbaan');
+      await loopbaan.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(1500);
+      await expect(loopbaan).toHaveScreenshot('loopbaan.png', {
         maxDiffPixels: 100
       });
     });

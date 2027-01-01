@@ -1,0 +1,34 @@
+/* Ritme van de homepage: een kantlijn, een afstand tussen onderdelen en een
+   afstand tussen kop en inhoud. Laadt als laatste. Stappen van 8 pixels. */
+:root{--kant:max(72px,(100vw - 1136px)/2);--sectie:128px;--kop:48px;--raster:32px}
+@media(max-width:1023px){:root{--kant:max(24px,(100vw - 720px)/2);--sectie:96px;--kop:40px}}
+@media(max-width:768px){:root{--kant:24px;--sectie:80px;--raster:24px}}
+
+body .loopbaan{padding:var(--sectie) 0 calc(var(--sectie)/2)}
+body .projects,body .about-section{padding:calc(var(--sectie)/2) 0}
+body .contact-section{padding:calc(var(--sectie)/2) 0 var(--sectie)}
+body .simple-footer{margin-top:0}
+
+body .projects>.container,body .about-container,body .contact-container{max-width:none;margin:0;padding:0 var(--kant)}
+body .projects-header,body .about-header,body .contact-header{max-width:none;margin:0 0 var(--kop);padding:0}
+body .project-filters{max-width:none;margin:0 0 var(--kop);padding:0;justify-content:flex-start;gap:12px}
+body .project-filters .filter-sticker{margin-left:0}
+body .projects-grid{max-width:none;padding:0;gap:var(--raster)}
+body .about-content{max-width:none;padding:0}
+body .contact-options-grid{max-width:none;margin:0;gap:var(--raster)}
+body .show-more-container{margin-top:var(--raster)}
+
+/* In de kaarten stonden drie afstanden op elkaar gestapeld */
+body .project-info{gap:16px}
+body .project-info .project-meta,body .project-info .project-impact,body .project-info .project-tags,body .project-info .project-links{margin:0}
+body .project-info .project-impact{padding:16px 0}
+body .project-info .project-links{padding-top:16px}
+body .project-info .project-tags{gap:8px}
+@media(max-width:1023px){body .about-content{gap:var(--kop)}}
+/* Kaarten naast elkaar: cijfers, labels en knop op dezelfde hoogte */
+@media(min-width:1024px){
+  body .project-info .project-impact{margin-top:auto}
+  body .project-info .project-impact:has(.impact-item:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+body .project-image-placeholder{height:200px;min-height:0;aspect-ratio:auto}
+@media(max-width:768px){body .project-image-placeholder{height:180px}}
