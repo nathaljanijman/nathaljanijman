@@ -8,6 +8,9 @@
     "dev": "http-server public -p 8080 -c-1 --proxy http://localhost:8080?",
     "start": "npm run dev",
     "optimize:images": "node scripts/optimize-images.js",
+    "insights:build": "node scripts/build-insights.js",
+    "insights:check": "node scripts/build-insights.js --check",
+    "insights:thumbnails": "node scripts/insights-thumbnails.js",
     "test": "playwright test",
     "test:e2e": "playwright test",
     "test:headed": "playwright test --headed",
@@ -36,6 +39,7 @@
   "homepage": "https://github.com/nathaljanijman/nathaljanijman#readme",
   "devDependencies": {
     "@playwright/test": "^1.42.1",
+    "marked": "^18.4.1",
     "sharp": "^0.35.5"
   },
   "dependencies": {

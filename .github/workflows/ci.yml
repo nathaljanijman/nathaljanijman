@@ -75,6 +75,9 @@ jobs:
             echo "✅ No console.log statements found"
           fi
 
+      - name: Check that the Insights pages match their content
+        run: npm ci && npm run insights:check
+
       - name: Check for TODO/FIXME comments
         run: |
           if grep -r "TODO\|FIXME" public/js/*.js public/css/*.css; then
