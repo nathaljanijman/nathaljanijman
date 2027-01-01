@@ -13,3 +13,10 @@
 
 # Legacy home redirect
 /home   /index.html   200
+
+# Insights
+/insights   /nl/insights   302
+
+# Schuine streep achter de taal; zonder deze regels geeft dat nu een 404
+/nl/   /nl   301
+/en/   /en   301
