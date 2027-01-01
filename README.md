@@ -28,6 +28,7 @@ Een moderne, minimalistisch portfolio website gebouwd met vanilla JavaScript, HT
 
 ### Analytics & Tracking
 - **Google Analytics 4** (GA4) - User behavior tracking
+- **PostHog** (EU, zonder cookies) - `public/js/posthog-init.js`. Aanzetten: projectsleutel invullen bij `POSTHOG_KEY`, `?v=` ophogen en `npm run insights:build` draaien
 - **Custom Event Tracking** - Conversie monitoring:
   - WhatsApp clicks
   - Email clicks
@@ -244,7 +245,7 @@ Een moderne, minimalistisch portfolio website gebouwd met vanilla JavaScript, HT
 **Hoe de afscherming werkt:** `functions/_middleware.js` vraagt een wachtwoord op elk adres behalve
 `nathaljanijman.com` en `www.nathaljanijman.com`. Het wachtwoord staat in Cloudflare Pages als secret
 `STAGING_PASSWORD` (de gebruikersnaam maakt niet uit). Zonder die secret blijft staging op slot (503).
-Niet-live pagina's krijgen ook `X-Robots-Tag: noindex`, en Google Analytics draait alleen op het live domein.
+Niet-live pagina's krijgen ook `X-Robots-Tag: noindex`, en Google Analytics en PostHog draaien alleen op het live domein.
 
 ---
 
@@ -282,6 +283,7 @@ nathaljanijman-portfolio/
 │   ├── hero-whatsapp.js       # Hero WhatsApp functionaliteit
 │   ├── portfolio-offering.js  # Portfolio package pagina
 │   ├── ga-init.js             # Google Analytics + bot-detectie + opt-out
+│   ├── posthog-init.js        # PostHog (EU, zonder cookies), na ga-init.js laden
 │   ├── async-css.js           # Laadt niet-kritieke CSS zonder render-blocking
 │   └── services-decision-tree.js
 │
