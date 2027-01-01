@@ -35,4 +35,35 @@ test.describe('Diskie en animaties', () => {
     await expect(page.locator('html')).not.toHaveClass(/beweegt/);
     await expect(page.locator('.hero-name .lt')).toHaveCount(0);
   });
+
+  test('Diskie linkt naar de eigen website', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('.diskie .project-link')).toHaveAttribute('href', 'https://diskie.app');
+  });
+
+  test('Loopbaan is vertaald en verschijnt tijdens het scrollen', async ({ page }) => {
+    await page.goto('/?lang=en');
+    const punten = page.locator('.lb-baan li');
+    await expect(punten).toHaveCount(7);
+    await expect(punten.nth(1)).toContainText('Product owner, 2017 to 2020');
+    await expect(punten.last()).toHaveClass(/straks/);
+    await page.locator('.projects-header').scrollIntoViewIfNeeded();
+    await page.mouse.wheel(0, 600);
+    await expect(punten.last()).not.toHaveClass(/straks/);
+  });
+
+  test('Loopbaan staat direct compleet bij minder beweging', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/');
+    await expect(page.locator('.lb-baan li.straks')).toHaveCount(0);
+  });
+
+  test('Onderdelen delen een kantlijn op telefoon', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/');
+    await page.waitForLoadState('load');
+    for (const el of ['.projects .section-title', '.project-card.diskie', '.about-image', '.contact-option-card']) {
+      await expect.poll(async () => Math.round((await page.locator(el).first().boundingBox()).x)).toBe(24);
+    }
+  });
 });

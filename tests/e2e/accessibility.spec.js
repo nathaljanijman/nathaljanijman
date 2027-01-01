@@ -118,10 +118,7 @@ test.describe('Accessibility (A11y) Tests', () => {
     });
 
     test('should have aria-hidden on decorative elements', async ({ page }) => {
-      const ticker = page.locator('.ticker-section[aria-hidden]');
-      if (await ticker.count() > 0) {
-        await expect(ticker).toHaveAttribute('aria-hidden', 'true');
-      }
+      await expect(page.locator('.lb-baan svg')).toHaveAttribute('aria-hidden', 'true');
     });
   });
 

@@ -112,9 +112,8 @@ document.addEventListener('DOMContentLoaded', () => {
     const held = document.querySelector('.hero-simple');
     const baan = document.querySelector('.dk-baan');
     const stappen = $$('li:not(.dk-schijf)', baan);
-    const band = document.querySelector('.ticker-wrapper');
     const smal = matchMedia('(max-width: 768px)');
-    let vorige = scrollY, tempo = 1, bezig = false, verst = 0;
+    let vorige = scrollY, bezig = false, verst = 0;
 
     function ververs() {
         const h = innerHeight;
@@ -135,10 +134,8 @@ document.addEventListener('DOMContentLoaded', () => {
     function frame() {
         const v = Math.abs(scrollY - vorige);
         vorige = scrollY;
-        tempo += (1 + Math.min(7, v / 7) - tempo) * 0.12;
-        band.getAnimations().forEach(a => { a.playbackRate = tempo; });
         ververs();
-        if (v || tempo > 1.02) requestAnimationFrame(frame); else bezig = false;
+        if (v) requestAnimationFrame(frame); else bezig = false;
     }
     const wek = () => { if (!bezig) { bezig = true; requestAnimationFrame(frame); } };
     addEventListener('scroll', wek, { passive: true });
@@ -146,9 +143,6 @@ document.addEventListener('DOMContentLoaded', () => {
     alineas.forEach(knip);
     ververs();
 
-    // 8. Diskie zwaait als hij in beeld komt; buiten beeld staat alles stil
+    // 8. Diskie zwaait als hij in beeld komt
     if (toneel) inBeeld([toneel], () => toneel.classList.add('zwaait'), 0.5);
-    new IntersectionObserver(es => es.forEach(e => {
-        e.target.getAnimations({ subtree: true }).forEach(a => e.isIntersecting ? a.play() : a.pause());
-    })).observe(document.querySelector('.ticker-section'));
 });

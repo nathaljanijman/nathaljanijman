@@ -84,3 +84,25 @@
  @keyframes dk-wieg{from{transform:rotate(-2.5deg)}to{transform:rotate(2.5deg)}}
 }
 @media(prefers-reduced-motion:reduce){.dk-baan li{transition:none}}
+
+/* Loopbaan onder de foto: dunne lijnen. Grijs is topsport, blauw is werk, wit is van mezelf */
+.loopbaan{background:#000;color:#fff;overflow:clip;font-variant-numeric:lining-nums}
+.loopbaan h2{max-width:17em;margin:0;padding:0 var(--kant);box-sizing:content-box;font-size:clamp(1.5rem,2.6vw,2rem);line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+.lb-baan{position:relative;height:336px;margin-top:var(--kop)}
+.lb-baan svg{position:absolute;inset:0;width:100%;height:100%}
+.lb-baan path{fill:none;stroke-width:4px;stroke-linecap:round;stroke-linejoin:round}
+.lb-baan .s-sport{stroke:#8C8C8C}.lb-baan .s-werk{stroke:#1F66E5}.lb-baan .s-eigen{stroke:#fff}
+.lb-baan .k-werk{fill:#1F66E5}.lb-baan .k-werk.sport{fill:#8C8C8C}.lb-baan .k-eigen{fill:#fff}
+.lb-baan ol{list-style:none;margin:0;padding:0}
+.lb-baan li{position:absolute;left:var(--x);top:229px;line-height:1.45;transition:opacity .45s,transform .45s cubic-bezier(.2,.7,.2,1)}
+.lb-baan li.zakelijk{top:285px}
+.lb-baan li.eigen{top:auto;bottom:calc(100% - 97px)}
+.lb-baan strong{display:block;font-size:1.25rem;line-height:1.25;font-weight:600;letter-spacing:-.01em;margin-bottom:2px}
+.lb-baan li span{display:block;color:rgba(255,255,255,.65)}
+.lb-baan li.straks{opacity:0;transform:translateY(14px)}
+@media(max-width:1199px){
+  .lb-baan{height:auto}
+  .lb-baan ol{display:grid;gap:32px;padding:0 var(--kant) 0 calc(var(--kant) + 56px)}
+  .lb-baan li,.lb-baan li.zakelijk,.lb-baan li.eigen{position:static}
+}
+@media(prefers-reduced-motion:reduce){.lb-baan li{transition:none}}

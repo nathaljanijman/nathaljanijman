@@ -15,14 +15,23 @@ const translations = {
         heroSuggestion2: 'Betere resultaten',
         heroSuggestion3: 'Meer impact',
 
-        // Ticker Stats
-        tickerStat1: '7+ jaar ervaring als product owner',
-        tickerStat2: '5+ jaar bij corporate organisatie',
-        tickerStat3: '8+ corporate internationale websites eigenaarschap',
-        tickerStat4: 'Internationale samenwerking',
-        tickerStat5: '25+ team members',
-        tickerStat6: '150+ stakeholders',
-        tickerStat7: '10+ jaar topsport ervaring',
+        // Loopbaan
+        loopbaanTitel: 'Naast mijn werk bouw ik eigen merken en apps.',
+        loopbaanSport: 'Topsport',
+        loopbaanSport1: 'FC Twente, 2007 tot 2011',
+        loopbaanSport2: 'PEC Zwolle, 2011 tot 2014',
+        loopbaanSport3: '10 jaar voetbal',
+        loopbaanAdvies: 'Advies',
+        loopbaanAdvies1: 'Sinds 2024',
+        loopbaanBalr: 'Product owner, 2017 tot 2020',
+        loopbaanSlopez: 'Skibrillen, 2019 tot 2022',
+        loopbaanZakelijk: 'ABN AMRO zakelijk',
+        loopbaanZakelijk1: 'Product owner, 2020 tot 2022',
+        loopbaanWeb: 'ABN AMRO web en content',
+        loopbaanWeb1: 'Senior product owner, sinds 2021',
+        loopbaanWeb2: 'Website in 8 markten',
+        loopbaanWeb3: 'AI in contentcreatie',
+        loopbaanApps: 'Eigen apps',
 
         // Portfolio Sticker
         stickerQuestion: 'Wil je ook zo\'n portfolio website?',
@@ -343,14 +352,23 @@ const translations = {
         heroSuggestion2: 'Better results',
         heroSuggestion3: 'More impact',
 
-        // Ticker Stats
-        tickerStat1: '7+ years experience as product owner',
-        tickerStat2: '5+ years at corporate organization',
-        tickerStat3: '8+ corporate international websites ownership',
-        tickerStat4: 'International collaboration',
-        tickerStat5: '25+ team members',
-        tickerStat6: '150+ stakeholders',
-        tickerStat7: '10+ years top athlete experience',
+        // Loopbaan
+        loopbaanTitel: 'Alongside my job I build my own brands and apps.',
+        loopbaanSport: 'Elite sport',
+        loopbaanSport1: 'FC Twente, 2007 to 2011',
+        loopbaanSport2: 'PEC Zwolle, 2011 to 2014',
+        loopbaanSport3: '10 years of football',
+        loopbaanAdvies: 'Advice',
+        loopbaanAdvies1: 'Since 2024',
+        loopbaanBalr: 'Product owner, 2017 to 2020',
+        loopbaanSlopez: 'Ski goggles, 2019 to 2022',
+        loopbaanZakelijk: 'ABN AMRO business',
+        loopbaanZakelijk1: 'Product owner, 2020 to 2022',
+        loopbaanWeb: 'ABN AMRO web and content',
+        loopbaanWeb1: 'Senior product owner, since 2021',
+        loopbaanWeb2: 'Website in 8 markets',
+        loopbaanWeb3: 'AI in content creation',
+        loopbaanApps: 'My own apps',
 
         // Portfolio Sticker
         stickerQuestion: 'Want a portfolio website like this?',

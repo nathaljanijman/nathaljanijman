@@ -58,7 +58,6 @@
 
     <!-- Non-critical CSS - Async loading for below-the-fold content -->
     <link rel="preload" href="components/featured-work.css" as="style" data-async-css>
-    <link rel="preload" href="components/ticker.css" as="style" data-async-css>
     <link rel="preload" href="components/about.css" as="style" data-async-css>
     <link rel="preload" href="components/contact.css" as="style" data-async-css>
     <link rel="preload" href="css/contact-choice-modal.css" as="style" data-async-css>
@@ -67,7 +66,6 @@
 
     <noscript>
         <link rel="stylesheet" href="components/featured-work.css">
-        <link rel="stylesheet" href="components/ticker.css">
         <link rel="stylesheet" href="components/about.css">
         <link rel="stylesheet" href="components/contact.css">
         <link rel="stylesheet" href="css/contact-choice-modal.css">
@@ -80,7 +78,8 @@
     <noscript><link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet"></noscript>
     <script src="js/async-css.js"></script>
     <!-- Na de andere CSS, zodat deze regels winnen -->
-    <link rel="stylesheet" href="css/motion.css">
+    <link rel="stylesheet" href="css/motion.css?v=20270102">
+    <link rel="stylesheet" href="css/ritme.css?v=20270102">
 </head>
 <body>
     <!-- Skip Navigation for Accessibility -->
@@ -196,42 +195,22 @@
         </div>
     </section>
 
-    <!-- Impact Stats Ticker -->
-    <div class="ticker-section stats" aria-hidden="true">
-        <div class="ticker-wrapper">
-            <div class="ticker-content">
-                <span class="ticker-stat" data-translate="tickerStat1">7+ jaar ervaring als product owner</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat2">5+ jaar bij corporate organisatie</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat3">8+ corporate internationale websites eigenaarschap</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat4">Internationale samenwerking</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat5">25+ team members</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat6">150+ stakeholders</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat7">10+ jaar topsport ervaring</span>
-            </div>
-            <!-- Duplicate for seamless loop -->
-            <div class="ticker-content">
-                <span class="ticker-stat" data-translate="tickerStat1">7+ jaar ervaring als product owner</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat2">5+ jaar bij corporate organisatie</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat3">8+ corporate internationale websites eigenaarschap</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat4">Internationale samenwerking</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat5">25+ team members</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat6">150+ stakeholders</span>
-                <span class="ticker-separator">•</span>
-                <span class="ticker-stat" data-translate="tickerStat7">10+ jaar topsport ervaring</span>
-            </div>
+    <!-- Loopbaan: het spoor wordt getekend door js/loopbaan.js -->
+    <section class="loopbaan" aria-labelledby="loopbaanTitel">
+        <h2 id="loopbaanTitel" data-translate="loopbaanTitel">Naast mijn werk bouw ik eigen merken en apps.</h2>
+        <div class="lb-baan">
+            <svg aria-hidden="true"></svg>
+            <ol>
+                <li class="sport" data-jaar="2007"><strong data-translate="loopbaanSport">Topsport</strong><span data-translate="loopbaanSport3">10 jaar voetbal</span><span data-translate="loopbaanSport1">FC Twente, 2007 tot 2011</span><span data-translate="loopbaanSport2">PEC Zwolle, 2011 tot 2014</span></li>
+                <li class="werk" data-jaar="2017"><strong>BALR.</strong><span data-translate="loopbaanBalr">Product owner, 2017 tot 2020</span></li>
+                <li class="eigen" data-jaar="2019"><strong>SLOPEZ</strong><span data-translate="loopbaanSlopez">Skibrillen, 2019 tot 2022</span></li>
+                <li class="werk zakelijk" data-jaar="2020.5"><strong data-translate="loopbaanZakelijk">ABN AMRO zakelijk</strong><span data-translate="loopbaanZakelijk1">Product owner, 2020 tot 2022</span></li>
+                <li class="werk web" data-jaar="2021.4"><strong data-translate="loopbaanWeb">ABN AMRO web en content</strong><span data-translate="loopbaanWeb1">Senior product owner, sinds 2021</span><span data-translate="loopbaanWeb2">Website in 8 markten</span><span data-translate="loopbaanWeb3">AI in contentcreatie</span></li>
+                <li class="eigen advies" data-jaar="2024"><strong data-translate="loopbaanAdvies">Advies</strong><span data-translate="loopbaanAdvies1">Sinds 2024</span></li>
+                <li class="eigen apps" data-jaar="2025"><strong data-translate="loopbaanApps">Eigen apps</strong><span>Sprint Planner, 2025</span><span>DHGate Monitor, 2025</span><span>Diskie, 2026</span></li>
+            </ol>
         </div>
-    </div>
+    </section>
 
     <!-- Contact Choice Modal -->
     <div class="contact-choice-modal" id="contactChoiceModal">
@@ -557,6 +536,16 @@
                             </div>
                             <div class="project-tags">
                                 <span class="tag">SwiftUI</span><span class="tag">iPhone &amp; iPad</span><span class="tag" data-translate="diskieTag1">Productontwerp</span><span class="tag">Prototyping</span>
+                            </div>
+                            <div class="project-links">
+                                <a href="https://diskie.app" target="_blank" rel="noopener noreferrer" class="project-link">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                                        <polyline points="15 3 21 3 21 9"></polyline>
+                                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                                    </svg>
+                                    <span data-translate="project1LinkSite">Website</span>
+                                </a>
                             </div>
                         </div>
                         <div class="dk-weg">
@@ -1076,10 +1065,11 @@
 
 
     <script src="js/error-handler.js"></script>
-    <script src="js/translations.js?v=20270101"></script>
+    <script src="js/translations.js?v=20270102"></script>
     <script src="js/script.js?v=20270101"></script>
     <script src="js/hero-whatsapp.js"></script>
-    <script src="js/motion.js"></script>
+    <script src="js/motion.js?v=20270102"></script>
+    <script src="js/loopbaan.js?v=20270102"></script>
     <script src="js/analytics.js"></script>
 </body>
 </html><!-- Deployment test Thu Oct 23 11:27:09 CEST 2025 -->
