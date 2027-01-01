@@ -6,6 +6,9 @@ function trackEvent(eventName, eventParams = {}) {
     if (typeof gtag === 'function') {
         gtag('event', eventName, eventParams);
     }
+    if (typeof posthogTrack === 'function') {
+        posthogTrack(eventName, eventParams);
+    }
 }
 
 // Track WhatsApp clicks

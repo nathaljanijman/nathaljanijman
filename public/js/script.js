@@ -321,8 +321,8 @@ function openContactChoiceModal(message = '') {
         document.body.style.overflow = 'hidden';
 
         // Track in analytics
-        if (typeof gtag !== 'undefined') {
-            gtag('event', 'contact_choice_modal_open', {
+        if (typeof trackEvent === 'function') {
+            trackEvent('contact_choice_modal_open', {
                 event_category: 'Engagement',
                 event_label: 'Hero Contact Choice',
                 message_length: message.length
@@ -423,8 +423,8 @@ function initHeroConversation() {
             window.open(whatsappUrl, '_blank');
             closeContactChoiceModal();
 
-            if (typeof gtag !== 'undefined') {
-                gtag('event', 'contact_choice_whatsapp', {
+            if (typeof trackEvent === 'function') {
+                trackEvent('contact_choice_whatsapp', {
                     event_category: 'Conversion',
                     event_label: 'Hero Contact Choice'
                 });
@@ -441,8 +441,8 @@ function initHeroConversation() {
             window.location.href = emailUrl;
             closeContactChoiceModal();
 
-            if (typeof gtag !== 'undefined') {
-                gtag('event', 'contact_choice_email', {
+            if (typeof trackEvent === 'function') {
+                trackEvent('contact_choice_email', {
                     event_category: 'Conversion',
                     event_label: 'Hero Contact Choice'
                 });

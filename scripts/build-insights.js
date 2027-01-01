@@ -159,6 +159,7 @@ function pagina({ taal, titel, omschrijving, pad, talen, inhoud, data = [], beel
     <link rel="manifest" href="/site.webmanifest">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JMLD724KEM"></script>
     <script src="${versie('js/ga-init.js')}"></script>
+    <script src="${versie('js/posthog-init.js')}"></script>
     <link rel="stylesheet" href="${versie('css/style.css')}">
     <link rel="stylesheet" href="${versie('components/mobile-bottom-nav.css')}">
     <link rel="stylesheet" href="${versie('css/insights.css')}">

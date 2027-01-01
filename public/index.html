@@ -37,6 +37,7 @@
     <!-- Google Analytics -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-JMLD724KEM"></script>
     <script src="js/ga-init.js"></script>
+    <script src="js/posthog-init.js?v=20270101"></script>
 
     <!-- Critical CSS - Must load synchronously to prevent FOUC -->
     <link rel="stylesheet" href="css/style.css">
@@ -168,7 +169,7 @@
 
             <!-- Conversational Interface -->
             <div class="hero-conversation">
-                <form class="hero-input-form" id="heroConversationForm">
+                <form class="hero-input-form ph-no-capture" id="heroConversationForm">
                     <div class="input-container">
                         <input
                             type="text"
@@ -214,7 +215,7 @@
     </section>
 
     <!-- Contact Choice Modal -->
-    <div class="contact-choice-modal" id="contactChoiceModal">
+    <div class="contact-choice-modal ph-no-capture" id="contactChoiceModal">
         <div class="modal-backdrop"></div>
         <div class="modal-content">
             <div class="modal-header">
@@ -1068,11 +1069,11 @@
 
     <script src="js/error-handler.js"></script>
     <script src="js/translations.js?v=20270102"></script>
-    <script src="js/script.js?v=20270101"></script>
+    <script src="js/script.js?v=20270102"></script>
     <script src="js/hero-whatsapp.js"></script>
     <script src="js/motion.js?v=20270102"></script>
     <script src="js/loopbaan.js?v=20270102"></script>
-    <script src="js/analytics.js"></script>
+    <script src="js/analytics.js?v=20270101"></script>
     <!-- insights:script --><!-- /insights:script -->
 </body>
 </html><!-- Deployment test Thu Oct 23 11:27:09 CEST 2025 -->
